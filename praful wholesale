@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praful Wholesale</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --dark: #121212;
+            --darker: #0a0a0a;
+            --light: #f8f9fa;
+            --accent: #ff9304;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--light);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: rgba(10, 10, 10, 0.8);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 147, 4, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary) 0%, transparent 50%, var(--secondary) 100%);
+            opacity: 0.2;
+            z-index: -1;
+        }
+        
+        .logo {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--accent) 0%, #ffcc00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(255, 147, 4, 0.3);
+        }
+        
+        .logo-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            letter-spacing: 2px;
+            margin-top: -5px;
+            margin-bottom: 15px;
+        }
+        
+        .admin-panel {
+            background: rgba(18, 18, 18, 0.8);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            font-size: 16px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(255, 147, 4, 0.3);
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        button {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        button i {
+            margin-right: 8px;
+        }
+        
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-remove {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .product-card {
+            background: rgba(18, 18, 18, 0.8);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.5);
+            border-color: rgba(255, 147, 4, 0.3);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: white;
+        }
+        
+        .product-price {
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent) 0%, #ffcc00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+        
+        .product-stock {
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .stock-icon {
+            margin-right: 8px;
+        }
+        
+        .in-stock {
+            color: #2ecc71;
+        }
+        
+        .low-stock {
+            color: #f39c12;
+        }
+        
+        .out-of-stock {
+            color: #e74c3c;
+        }
+        
+        .qr-section {
+            background: rgba(18, 18, 18, 0.8);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            margin-top: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        #qrcode {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .view-toggle {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .customer-view .admin-panel {
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        .decoration {
+            position: fixed;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            opacity: 0.1;
+            filter: blur(40px);
+            z-index: -1;
+        }
+        
+        .decoration-1 {
+            top: 10%;
+            left: 10%;
+            width: 300px;
+            height: 300px;
+        }
+        
+        .decoration-2 {
+            bottom: 10%;
+            right: 10%;
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, var(--accent) 0%, #ffcc00 100%);
+        }
+        
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="decoration decoration-1"></div>
+    <div class="decoration decoration-2"></div>
+    
+    <div class="container">
+        <header>
+            <h1 class="logo">PRAFUL WHOLESALE</h1>
+            <p class="logo-subtitle">Quality Products • Competitive Prices • Bulk Orders</p>
+        </header>
+        
+        <div class="view-toggle">
+            <button id="toggleView"><i class="fas fa-eye"></i> Switch to Customer View</button>
+        </div>
+        
+        <div class="admin-view">
+            <div class="admin-panel">
+                <h2 class="section-title"><i class="fas fa-plus-circle"></i> Add New Product</h2>
+                <form id="productForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="productName"><i class="fas fa-tag"></i> Product Name</label>
+                            <input type="text" id="productName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productPrice"><i class="fas fa-dollar-sign"></i> Price ($)</label>
+                            <input type="number" id="productPrice" min="0" step="0.01" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productStock"><i class="fas fa-boxes"></i> Stock Quantity</label>
+                            <input type="number" id="productStock" min="0" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productImage"><i class="fas fa-image"></i> Image URL</label>
+                            <input type="url" id="productImage" placeholder="https://example.com/image.jpg" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productDescription"><i class="fas fa-align-left"></i> Description</label>
+                        <textarea id="productDescription" rows="3" required></textarea>
+                    </div>
+                    
+                    <button type="submit"><i class="fas fa-plus"></i> Add Product</button>
+                </form>
+            </div>
+            
+            <h2 class="section-title"><i class="fas fa-box-open"></i> Your Products</h2>
+            <div class="products-grid" id="productsContainer">
+                <!-- Products will be added here dynamically -->
+            </div>
+            
+            <div class="qr-section">
+                <h2 class="section-title"><i class="fas fa-qrcode"></i> QR Code for Customers</h2>
+                <p>Scan this code to view your products in customer mode</p>
+                <div id="qrcode"></div>
+                <p>Share this QR code with your customers</p>
+                <button id="downloadQR" style="margin-top: 15px;"><i class="fas fa-download"></i> Download QR Code</button>
+            </div>
+        </div>
+        
+        <div class="customer-view hidden">
+            <h2 class="section-title"><i class="fas fa-shopping-bag"></i> Our Products</h2>
+            <div class="products-grid" id="customerProductsContainer">
+                <!-- Customer products will be added here dynamically -->
+            </div>
+        </div>
+        
+        <footer>
+            <p>Praful Wholesale &copy; 2023 | Admin Access Only</p>
+        </footer>
+    </div>
+
+    <script>
+        // Store products in local storage
+        let products = JSON.parse(localStorage.getItem('prafulProducts')) || [];
+        
+        // DOM Elements
+        const productForm = document.getElementById('productForm');
+        const productsContainer = document.getElementById('productsContainer');
+        const customerProductsContainer = document.getElementById('customerProductsContainer');
+        const toggleViewBtn = document.getElementById('toggleView');
+        const adminView = document.querySelector('.admin-view');
+        const customerView = document.querySelector('.customer-view');
+        const downloadQRBtn = document.getElementById('downloadQR');
+        
+        // Generate QR Code
+        const qrCode = new QRCode(document.getElementById('qrcode'), {
+            text: window.location.href,
+            width: 200,
+            height: 200,
+            colorDark : '#6a11cb',
+            colorLight : '#ffffff',
+            correctLevel : QRCode.CorrectLevel.H
+        });
+        
+        // Update QR code URL when the page URL changes
+        function updateQrCode() {
+            const url = window.location.origin + window.location.pathname + '?view=customer';
+            qrCode.clear();
+            qrCode.makeCode(url);
+        }
+        
+        // Add product to the list
+        function addProduct(e) {
+            e.preventDefault();
+            
+            const product = {
+                id: Date.now(),
+                name: document.getElementById('productName').value,
+                price: parseFloat(document.getElementById('productPrice').value),
+                stock: parseInt(document.getElementById('productStock').value),
+                image: document.getElementById('productImage').value,
+                description: document.getElementById('productDescription').value
+            };
+            
+            products.push(product);
+            saveProducts();
+            renderProducts();
+            productForm.reset();
+            
+            updateQrCode();
+        }
+        
+        // Save products to local storage
+        function saveProducts() {
+            localStorage.setItem('prafulProducts', JSON.stringify(products));
+        }
+        
+        // Render products in admin view
+        function renderProducts() {
+            productsContainer.innerHTML = '';
+            
+            if (products.length === 0) {
+                productsContainer.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+                        <i class="fas fa-box-open" style="font-size: 50px; opacity: 0.5; margin-bottom: 15px;"></i>
+                        <h3>No Products Added Yet</h3>
+                        <p>Add your first product using the form above</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            products.forEach(product => {
+                const stockStatus = product.stock > 10 ? 'in-stock' : 
+                                  product.stock > 0 ? 'low-stock' : 'out-of-stock';
+                const stockText = product.stock > 10 ? 'In Stock' : 
+                                product.stock > 0 ? 'Low Stock' : 'Out of Stock';
+                const stockIcon = product.stock > 10 ? 'fa-check-circle' : 
+                                product.stock > 0 ? 'fa-exclamation-circle' : 'fa-times-circle';
+                
+                const productElement = document.createElement('div');
+                productElement.classList.add('product-card');
+                productElement.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="product-image" onerror="this.src='https://via.placeholder.com/300x200/222222/666666?text=Product+Image'">
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-price">$${product.price.toFixed(2)}</p>
+                        <p class="product-stock ${stockStatus}">
+                            <i class="fas ${stockIcon} stock-icon"></i> ${stockText} (${product.stock})
+                        </p>
+                        <p>${product.description}</p>
+                        <button onclick="removeProduct(${product.id})" class="btn-remove" style="margin-top: 15px;">
+                            <i class="fas fa-trash"></i> Remove Product
+                        </button>
+                    </div>
+                `;
+                
+                productsContainer.appendChild(productElement);
+            });
+            
+            // Also render in customer view
